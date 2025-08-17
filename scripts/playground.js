@@ -4,7 +4,7 @@ let { existsSync, readdirSync } = require("node:fs");
 let { cp } = require("node:fs/promises");
 let path = require("node:path");
 let prompts = require("prompts");
-let chalk = require("chalk");
+let color = require("ansis");
 
 copyPlayground();
 
@@ -40,8 +40,8 @@ async function copyPlayground() {
   console.log(
     [
       "",
-      chalk.green`Created local copy of "${templateName}"`,
-      chalk.green`To start playground, run:`,
+      color.green`Created local copy of "${templateName}"`,
+      color.green`To start playground, run:`,
       "",
       `cd ${relativeDestDir}`,
       "pnpm dev",
